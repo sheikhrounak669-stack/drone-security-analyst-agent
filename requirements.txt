@@ -1,0 +1,2 @@
+# Phase 1 dependencies (Module 1: telemetry simulator)
+opencv-python-headless>=4.10.0
