@@ -1,2 +1,6 @@
 # Phase 1 dependencies (Module 1: telemetry simulator)
 opencv-python-headless>=4.10.0
+
+# Phase 2a dependencies (Module 2a: YOLOv8n object detector)
+ultralytics>=8.3.0
+
