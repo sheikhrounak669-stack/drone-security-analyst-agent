@@ -1,6 +1,11 @@
 # Phase 1 dependencies (Module 1: telemetry simulator)
 opencv-python-headless>=4.10.0
 
-# Phase 2a dependencies (Module 2a: YOLOv8n object detector)
+# Phase 2a dependencies (Module 2a: YOLOv8s object detector)
 ultralytics>=8.3.0
+
+# Phase 2b dependencies (Module 2b: Gemini VLM/LLM client)
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+
 
