@@ -8,4 +8,8 @@ ultralytics>=8.3.0
 google-genai>=1.0.0
 python-dotenv>=1.0.0
 
+# Phase 5a dependencies (Module 5: Streamlit dashboard)
+streamlit>=1.40.0
+
+
 
