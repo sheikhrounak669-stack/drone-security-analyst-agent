@@ -14,9 +14,9 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-DEFAULT_MODEL = "gemini-helium"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_VLM_TIMEOUT_S = 15.0
-DEFAULT_TEXT_TIMEOUT_S = 8.0
+DEFAULT_TEXT_TIMEOUT_S = 12.0
 DEFAULT_MAX_RETRIES = 2
 DEFAULT_RETRY_BACKOFF_S = 0.5
 
@@ -53,7 +53,7 @@ def _build_client(api_key: str, timeout_s: float) -> tuple[Any, Any]:
     from google import genai
     from google.genai import types
 
-    timeout_ms = max(1000, int(round(timeout_s * 1000)))
+    timeout_ms = max(10000, int(round(timeout_s * 1000)))
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(timeout=timeout_ms),
@@ -244,7 +244,7 @@ def _fallback_assess_window(recent_frames: list[dict[str, Any]]) -> dict[str, An
             "engine": "deterministic_fallback",
         }
 
-    # Check NIGHT_LOITERING (HIGH): person in main_gate, 00:00-05:00, >= 3 consecutive frames.
+    # Check NIGHT_LOITERING (HIGH): person in main_gate, 00:00-05:00, >= 5 consecutive frames.
     consecutive_night_person = 0
     for frame in recent_frames:
         zone = str(frame.get("zone") or "")
@@ -253,7 +253,7 @@ def _fallback_assess_window(recent_frames: list[dict[str, Any]]) -> dict[str, An
         has_person = any("person" in re.findall(r"[a-z]+", label) for label in labels)
         if zone == "main_gate" and _is_night_hour(timestamp) and has_person:
             consecutive_night_person += 1
-            if consecutive_night_person >= 3:
+            if consecutive_night_person >= 5:
                 return {
                     "alert_triggered": True,
                     "severity": "HIGH",

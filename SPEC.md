@@ -94,7 +94,7 @@ FLYTBASE_ASS/
 ## 5. Alert Rules (Layered + Fallback)
 1. **Layer 1 — Deterministic Guardrails (always on, <1 ms):**
    - `LOW_BATTERY` (`MEDIUM`): `battery_pct < 20.0`
-   - `NIGHT_LOITERING` (`HIGH`): `person` detected in `main_gate` between `00:00` and `05:00` for `>= 3` consecutive sampled frames.
+   - `NIGHT_LOITERING` (`HIGH`): `person` detected in `main_gate` between `00:00` and `05:00` for `>= 5` consecutive sampled frames.
    - `REPEAT_VISIT` (`LOW` log): `person` or `vehicle` re-enters the same zone after an empty gap of `>= 2` frames.
 2. **Layer 2 — LLM Security Analyst (timeout 4s, max 2 retries):**
    - Triggered on active detection windows (last 5-8 frames + telemetry) to flag nuanced suspicious behavior and refine explanations.

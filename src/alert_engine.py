@@ -20,10 +20,11 @@ DEFAULT_WINDOW_SIZE = 6
 DEFAULT_NTFY_TIMEOUT_S = 5.0
 NTFY_BASE_URL = "https://ntfy.sh"
 LOW_BATTERY_THRESHOLD_PCT = 20.0
-NIGHT_LOITER_MIN_FRAMES = 3
+NIGHT_LOITER_MIN_FRAMES = 5
 REPEAT_VISIT_MIN_EMPTY_GAP = 2
 
 VALID_SEVERITIES: frozenset[str] = frozenset({"LOW", "MEDIUM", "HIGH"})
+SEVERITY_RANK: dict[str, int] = {"LOW": 1, "MEDIUM": 2, "HIGH": 3}
 VEHICLE_CLASSES: frozenset[str] = frozenset(
     {"vehicle", "bicycle", "car", "motorcycle", "bus", "truck"}
 )
@@ -336,7 +337,8 @@ def _evaluate_single_clip(
                 existing["engine"] = engine
                 if engine == "llm_analyst" and message:
                     existing["message"] = message
-                    existing["severity"] = severity
+                    if SEVERITY_RANK.get(severity, 0) > SEVERITY_RANK.get(existing["severity"], 0):
+                        existing["severity"] = severity
             elif alert_type != "NONE":
                 new_alert = _make_alert(
                     frame,
