@@ -1,15 +1,19 @@
-# Phase 1 dependencies (Module 1: telemetry simulator)
+# (telemetry simulator)
 opencv-python-headless>=4.10.0
 
-# Phase 2a dependencies (Module 2a: YOLOv8s object detector)
+# (YOLOv8s object detector)
 ultralytics>=8.3.0
 
-# Phase 2b dependencies (Module 2b: Gemini VLM/LLM client)
+# (Gemini VLM/LLM client)
 google-genai>=1.0.0
 python-dotenv>=1.0.0
 
-# Phase 5a dependencies (Module 5: Streamlit dashboard)
+# (Streamlit dashboard)
 streamlit>=1.40.0
+
+# (offline test suite)
+pytest>=8.0.0
+
 
 
 
