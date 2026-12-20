@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Local YOLO pipeline dependency (not required for Streamlit dashboard)
+ultralytics>=8.3.0

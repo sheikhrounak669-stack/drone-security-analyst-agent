@@ -1,9 +1,6 @@
 # (telemetry simulator)
 opencv-python-headless>=4.10.0
 
-# (YOLOv8s object detector)
-ultralytics>=8.3.0
-
 # (Gemini VLM/LLM client)
 google-genai>=1.0.0
 python-dotenv>=1.0.0
